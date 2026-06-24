@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Register custom colors with Tailwind CSS v4 */
+  --color-app-bg: #020617;
+  --color-app-fg: #f8fafc;
+  --color-header-bg: rgba(15, 23, 42, 0.6);
+  --color-header-border: #1e293b;
+  --color-card-bg: #0f172a;
+  --color-card-border: #1e293b;
+  --color-card-hover-border: rgba(59, 130, 246, 0.5);
+  --color-text-title: #f8fafc;
+  --color-text-subtitle: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-panel-bg: rgba(15, 23, 42, 0.4);
+  --color-panel-border: rgba(30, 41, 59, 0.8);
+  --color-input-bg: #020617;
+  --color-input-border: #1e293b;
+  --color-toggle-container-bg: #020617;
+  --color-tag-bg-inactive: rgba(2, 6, 23, 0.6);
+  --color-tag-border-inactive: #1e293b;
+  --color-tag-text-inactive: #94a3b8;
+  --color-modal-bg: #0f172a;
+  --color-modal-border: #1e293b;
+  --color-modal-overlay: rgba(2, 6, 23, 0.8);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Runtime CSS variable declarations on the body element */
+body.dark {
+  --color-app-bg: #020617; /* slate-950 */
+  --color-app-fg: #f8fafc; /* slate-50 */
+  --color-header-bg: rgba(15, 23, 42, 0.6); /* slate-900/60 */
+  --color-header-border: #1e293b; /* slate-800 */
+  --color-card-bg: #0f172a; /* slate-900 */
+  --color-card-border: #1e293b; /* slate-800 */
+  --color-card-hover-border: rgba(59, 130, 246, 0.5);
+  --color-text-title: #f8fafc; /* slate-50 */
+  --color-text-subtitle: #94a3b8; /* slate-400 */
+  --color-text-muted: #64748b; /* slate-500 */
+  --color-panel-bg: rgba(15, 23, 42, 0.4); /* slate-900/40 */
+  --color-panel-border: rgba(30, 41, 59, 0.8); /* slate-800/80 */
+  --color-input-bg: #020617; /* slate-950 */
+  --color-input-border: #1e293b; /* slate-850 / slate-800 */
+  --color-toggle-container-bg: #020617; /* slate-950 */
+  --color-tag-bg-inactive: rgba(2, 6, 23, 0.6); /* slate-950/60 */
+  --color-tag-border-inactive: #1e293b; /* slate-800 */
+  --color-tag-text-inactive: #94a3b8; /* slate-400 */
+  --color-modal-bg: #0f172a; /* slate-900 */
+  --color-modal-border: #1e293b; /* slate-800 */
+  --color-modal-overlay: rgba(2, 6, 23, 0.8); /* slate-950/80 */
+  
+  --scrollbar-track: rgba(15, 23, 42, 0.6);
+  --scrollbar-thumb: rgba(59, 130, 246, 0.4);
+  --scrollbar-thumb-hover: rgba(59, 130, 246, 0.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body.light {
+  --color-app-bg: #f8fafc; /* slate-50 */
+  --color-app-fg: #0f172a; /* slate-900 */
+  --color-header-bg: rgba(255, 255, 255, 0.75);
+  --color-header-border: #e2e8f0; /* slate-200 */
+  --color-card-bg: #ffffff;
+  --color-card-border: #e2e8f0; /* slate-200 */
+  --color-card-hover-border: rgba(59, 130, 246, 0.5);
+  --color-text-title: #0f172a; /* slate-900 */
+  --color-text-subtitle: #475569; /* slate-600 */
+  --color-text-muted: #64748b; /* slate-500 */
+  --color-panel-bg: rgba(241, 245, 249, 0.65); /* slate-100/65 */
+  --color-panel-border: rgba(226, 232, 240, 0.8); /* slate-200 */
+  --color-input-bg: #ffffff;
+  --color-input-border: #cbd5e1; /* slate-300 */
+  --color-toggle-container-bg: #f1f5f9; /* slate-100 */
+  --color-tag-bg-inactive: rgba(255, 255, 255, 0.9);
+  --color-tag-border-inactive: #cbd5e1; /* slate-300 */
+  --color-tag-text-inactive: #475569; /* slate-600 */
+  --color-modal-bg: #ffffff;
+  --color-modal-border: #e2e8f0; /* slate-200 */
+  --color-modal-overlay: rgba(15, 23, 42, 0.6);
+  
+  --scrollbar-track: rgba(241, 245, 249, 0.6);
+  --scrollbar-thumb: rgba(59, 130, 246, 0.3);
+  --scrollbar-thumb-hover: rgba(59, 130, 246, 0.5);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-app-bg);
+  color: var(--color-app-fg);
+}
+
+/* Custom Slim Scrollbar for Premium Feel */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Custom style for Leaflet Popups in Dark Theme */
+.leaflet-popup-content-wrapper {
+  background: var(--color-card-bg) !important;
+  color: var(--color-app-fg) !important;
+  border: 1px solid var(--color-card-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--color-card-bg) !important;
+  border: 1px solid var(--color-card-border) !important;
+}
+
+.leaflet-popup-close-button {
+  color: var(--color-text-subtitle) !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: var(--color-text-title) !important;
+}
+
+/* Fix leaflet zoom control for dark theme consistency */
+.leaflet-bar {
+  border: 1px solid var(--color-card-border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2) !important;
+}
+
+.leaflet-bar a {
+  background-color: var(--color-card-bg) !important;
+  color: var(--color-text-subtitle) !important;
+  border-bottom: 1px solid var(--color-card-border) !important;
+  transition: all 0.2s;
+}
+
+.leaflet-bar a:hover {
+  background-color: var(--color-panel-bg) !important;
+  color: var(--color-text-title) !important;
 }
